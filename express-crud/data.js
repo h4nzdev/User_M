@@ -1,0 +1,32 @@
+export const users = [
+  {
+    id: 1,
+    name: "Hanz Christian Angelo G. Magbal",
+    email: "hanz@gmail.com",
+    social: "Facebook",
+    link: "https://facebook.com",
+    status: "active",
+    username: "h4nz.dev",
+    address: "Lahug Cebu City",
+  },
+  {
+    id: 2,
+    name: "Raniel Pianar",
+    email: "raniel@gmail.com",
+    social: "Facebook",
+    link: "https://facebook.com",
+    status: "active",
+    username: "raneru.dev",
+    address: "Colon Cebu City",
+  },
+  {
+    id: 3,
+    name: "France Laurence Velarde",
+    email: "france@gmail.com",
+    social: "Instagram",
+    link: "https://instagram.com",
+    status: "unactive",
+    username: "snarp",
+    address: "Apas Cebu City",
+  },
+];
