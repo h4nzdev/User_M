@@ -28,7 +28,13 @@ const UserBox = ({ user, getSocialIcon }) => {
       </div>
       <div className="mt-3 pt-3 border-t flex justify-between items-center">
         <span className="text-sm font-medium">12.5K</span>
-        <span className="px-2 py-1 rounded-full text-xs bg-green-100 text-green-800 uppercase">
+        <span
+          className={`px-2 py-1 rounded-full text-xs ${
+            user.status.toLowerCase() == "active"
+              ? "bg-green-100"
+              : "bg-red-100"
+          } text-green-800 capitalize`}
+        >
           {user.status}
         </span>
       </div>

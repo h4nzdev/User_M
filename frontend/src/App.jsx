@@ -9,7 +9,7 @@ const App = () => {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/" element={<Dashboard />} />
         <Route path="/manage-user" element={<ManageUsers />} />
         <Route path="/settings" element={<Settings />} />
         <Route path="/user" element={<Users />} />

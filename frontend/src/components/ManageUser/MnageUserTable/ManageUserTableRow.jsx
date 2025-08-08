@@ -2,7 +2,14 @@ import { Link } from "lucide-react";
 import React from "react";
 import ManageUserTableActions from "./ManageUserTableActions";
 
-const ManageUserTableRow = ({ user, getSocialIcon }) => {
+const ManageUserTableRow = ({
+  user,
+  getSocialIcon,
+  setIsAddModal,
+  fetchUsers,
+  setIsEdit,
+  setID,
+}) => {
   return (
     <tr className="hover:bg-gray-50">
       <td className="px-6 py-4 whitespace-nowrap">
@@ -29,12 +36,24 @@ const ManageUserTableRow = ({ user, getSocialIcon }) => {
         12.5K
       </td>
       <td className="px-6 py-4 whitespace-nowrap">
-        <span className="px-2 py-1 rounded-full uppercase text-xs font-medium bg-green-100 text-green-800">
+        <span
+          className={`px-2 py-1 rounded-full text-xs ${
+            user.status.toLowerCase() == "active"
+              ? "bg-green-100"
+              : "bg-red-100"
+          } text-green-800 capitalize`}
+        >
           {user.status}
         </span>
       </td>
       <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-        <ManageUserTableActions />
+        <ManageUserTableActions
+          id={user.id}
+          fetchUsers={fetchUsers}
+          setIsEdit={setIsEdit}
+          setIsAddModal={setIsAddModal}
+          setID={setID}
+        />
       </td>
     </tr>
   );
