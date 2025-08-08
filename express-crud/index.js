@@ -6,6 +6,7 @@ const PORT = 3000;
 const app = express();
 app.use(cors());
 app.use(express.json());
+let nextID = 4;
 
 app.get("/message", async (req, res) => {
   res.json({ message: "Hello from the express" });
@@ -23,7 +24,7 @@ app.post("/add-user", async (req, res) => {
   try {
     const postBody = req.body;
     const newPost = {
-      id: users.length + 1,
+      id: nextID++,
       ...postBody,
     };
 
@@ -32,7 +33,7 @@ app.post("/add-user", async (req, res) => {
       return;
     }
     users.push(newPost);
-    res.json({ message: "User added successfully" });
+    res.json({ message: "User added successfully", user: newPost });
   } catch (error) {
     console.error("Error: ", error);
   }
@@ -60,6 +61,32 @@ app.delete("/delete-user/:id", (req, res) => {
   } catch (error) {
     console.error("Error deleting user:", error);
     res.status(500).json({ message: "Server error while deleting user!" });
+  }
+});
+
+app.put("/update-user/:id", async (req, res) => {
+  try {
+    const id = parseInt(req.params.id);
+    const { name, email, social, link, status, username, address } = req.body;
+    const user = users.find((u) => u.id === id);
+
+    if (!user) {
+      return res.status(404).json({ message: "User not found!" });
+    }
+
+    user.name = name;
+    user.email = email;
+    user.social = social;
+    user.link = link;
+    user.status = status;
+    user.username = username;
+    user.address = address;
+
+    res
+      .status(201)
+      .json({ message: `User ${user.name} updated successfully!` });
+  } catch (error) {
+    console.error("Error: ", error);
   }
 });
 

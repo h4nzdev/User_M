@@ -21,6 +21,8 @@ export const ManageUsers = () => {
   const [isEdit, setIsEdit] = useState(false);
   const [users, setUsers] = useState([]);
   const [id, setID] = useState(null);
+  const [searchTerm, setSearchTerm] = useState("");
+
   const fetchUsers = async () => {
     try {
       const res = await axios.get("http://localhost:3000/users/");
@@ -36,6 +38,7 @@ export const ManageUsers = () => {
 
   console.log(users);
   function getSocialIcon(platform) {
+    if (!platform) return null;
     switch (platform.toLowerCase()) {
       case "facebook":
         return <Facebook className="w-5 h-5 text-blue-600" />;
@@ -75,27 +78,38 @@ export const ManageUsers = () => {
         </div>
 
         <div className="bg-white rounded-xl shadow-sm border border-black/50 shadow-xl">
-          <ManageUserSearch />
+          <ManageUserSearch setSearchTerm={setSearchTerm} />
 
           <div className="overflow-x-auto">
             <table className="w-full">
               <ManageUserTableHead />
 
               <tbody className="divide-y divide-gray-200">
-                {users.length === 0 ? (
-                  <div className="p-6">No accounts available</div>
+                {!users || users.length === 0 ? (
+                  <tr>
+                    <td colSpan="4" className="p-6">
+                      No accounts available
+                    </td>
+                  </tr>
                 ) : (
                   <>
-                    {users.map((user) => (
-                      <ManageUserTableRow
-                        user={user}
-                        getSocialIcon={getSocialIcon}
-                        fetchUsers={fetchUsers}
-                        setIsAddModal={setIsAddModal}
-                        setIsEdit={setIsEdit}
-                        setID={setID}
-                      />
-                    ))}
+                    {users
+                      .filter((user) =>
+                        user.name
+                          .toLowerCase()
+                          .includes(searchTerm.toLowerCase())
+                      )
+                      .map((user) => (
+                        <ManageUserTableRow
+                          key={user.id || user._id}
+                          user={user}
+                          getSocialIcon={getSocialIcon}
+                          fetchUsers={fetchUsers}
+                          setIsAddModal={setIsAddModal}
+                          setIsEdit={setIsEdit}
+                          setID={setID}
+                        />
+                      ))}
                   </>
                 )}
               </tbody>

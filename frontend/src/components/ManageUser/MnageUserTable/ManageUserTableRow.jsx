@@ -14,11 +14,13 @@ const ManageUserTableRow = ({
     <tr className="hover:bg-gray-50">
       <td className="px-6 py-4 whitespace-nowrap">
         <div className="flex items-center space-x-3">
-          {getSocialIcon(user.social)}
+          {getSocialIcon(user?.social)}
           <div>
-            <div className="text-sm font-medium text-gray-900">{user.name}</div>
-            <div className="text-sm text-gray-500">{user.username}</div>
-            <div className="text-sm text-gray-500">{user.social}</div>
+            <div className="text-sm font-medium text-gray-900">
+              {user?.name}
+            </div>
+            <div className="text-sm text-gray-500">{user?.username}</div>
+            <div className="text-sm text-gray-500">{user?.social}</div>
           </div>
         </div>
       </td>
